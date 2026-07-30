@@ -4,6 +4,8 @@ A custom Hyprland Lua layout that keeps one master window visible and gives the
 focused secondary window the remaining space. Other secondary windows wait
 off-screen until focused.
 
+![Master Spotlight demo](show-spot.gif)
+
 ## Features
 
 - Spotlight or normally stack secondary windows.
@@ -68,10 +70,6 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 The native resize binding is retained so floating windows continue to resize
 normally.
 
-If you are replacing `master_expand`, update every old reference:
-
-- `require("modules.expand")` → `require("modules.master-spotlight")`
-- `layout = "lua:master_expand"` → `layout = "lua:master_spotlight"`
 - Make sure the `C`, `W`, and mouse bindings above use the Spotlight layout and
   `spotlight.begin_resize` / `spotlight.end_resize`.
 
